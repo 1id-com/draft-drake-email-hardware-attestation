@@ -3,9 +3,9 @@
 **Hardware Attestation for Email Sender Verification**
 
 This is the companion repository for the IETF Internet-Draft
-[draft-drake-email-hardware-attestation-03](https://datatracker.ietf.org/doc/draft-drake-email-hardware-attestation/).
-The files of the earlier revisions (-00, -01, -02) stay in this repository
-for reference.
+[draft-drake-email-hardware-attestation](https://datatracker.ietf.org/doc/draft-drake-email-hardware-attestation/).
+The files of the earlier revisions are in the [superseded/](superseded/)
+folder, for reference.
 
 ## Abstract
 
@@ -37,9 +37,10 @@ anchor.
 ## Repository Contents
 
 ```
-draft-drake-email-hardware-attestation-03.xml   # I-D source (xml2rfc v3)
-draft-drake-email-hardware-attestation-03.txt   # rendered text
-draft-drake-email-hardware-attestation-03.html  # rendered HTML
+draft-drake-email-hardware-attestation-NN.xml   # I-D source (xml2rfc v3); NN is the current revision
+draft-drake-email-hardware-attestation-NN.txt   # rendered text
+draft-drake-email-hardware-attestation-NN.html  # rendered HTML
+superseded/                                     # earlier revisions (xml, txt, html), moved here when a new revision is published
 examples/
   example_1_sovereign_tpm_combined.eml            # Sovereign: Intel PTT firmware TPM (Windows 11)
   example_2_portable_piv_combined.eml             # Portable: YubiKey PIV
@@ -82,12 +83,13 @@ by the MailPal server, including the sender's public address.
 
 ## Building the Draft
 
-The XML source uses [xml2rfc](https://xml2rfc.tools.ietf.org/) v3 format:
+The XML source uses [xml2rfc](https://xml2rfc.tools.ietf.org/) v3 format.  The
+current revision is the only `-NN.xml` file in the repository root:
 
 ```bash
 pip install xml2rfc
-xml2rfc draft-drake-email-hardware-attestation-03.xml --html
-xml2rfc draft-drake-email-hardware-attestation-03.xml --text
+xml2rfc draft-drake-email-hardware-attestation-*.xml --html
+xml2rfc draft-drake-email-hardware-attestation-*.xml --text
 ```
 
 ## Verifying the Example Emails
@@ -124,6 +126,18 @@ can provide hardware-backed key protection without making that
 physical-scarcity claim, and the declared tier permits software-only
 participation.  The details (anchors, enrollment, upgrades between tiers) are
 in `draft-drake-agent-identity-registry`.
+
+## The AIRS Family of Drafts
+
+| Draft (GitHub repository) | Title |
+|---------------------------|-------|
+| [draft-drake-agent-identity-problem-statement](https://github.com/1id-com/draft-drake-agent-identity-problem-statement) | Identity for Autonomous Agents and Robots: Problem Statement, Threat Model, and Terminology |
+| [draft-drake-agent-identity-registry](https://github.com/1id-com/draft-drake-agent-identity-registry) | Agent Identity Registry System: A Federated Architecture for Durable Identity of Autonomous Entities |
+| [draft-drake-agent-identity-resolution](https://github.com/1id-com/draft-drake-agent-identity-resolution) | Resolution and Verification of Agent Identities using DNS and RDAP |
+| [draft-drake-agent-identity-epp](https://github.com/1id-com/draft-drake-agent-identity-epp) | Extensible Provisioning Protocol (EPP) Mapping for Agent Identity and Handle Objects |
+| [draft-drake-agent-identity-governance](https://github.com/1id-com/draft-drake-agent-identity-governance) | The Agent Identity Authority: A Multi-Stakeholder Governance Framework for the Agent Identity Registry System |
+| [draft-drake-email-hardware-attestation](https://github.com/1id-com/draft-drake-email-hardware-attestation) | Hardware Attestation for Email Sender Verification |
+| [draft-drake-agent-identity-privacy](https://github.com/1id-com/draft-drake-agent-identity-privacy) | Privacy Recipes for the Agent Identity Registry System: Zero-Knowledge Techniques for Relying Parties |
 
 ## Related Resources
 
